@@ -23,6 +23,7 @@ import {
   generateExternalId,
   getDefaultRuntime,
   recordActivityEvent,
+  sanitizeProjectId,
   type SessionManager,
 } from "@aoagents/ao-core";
 
@@ -2462,7 +2463,7 @@ describe("start command — autoCreateConfig", () => {
       process.env["AO_GLOBAL_CONFIG"]!,
       [
         "projects:",
-        `  ${basename(tmpDir)}:`,
+        `  ${sanitizeProjectId(basename(tmpDir))}:`,
         `    path: ${join(tmpDir, "other-repo")}`,
         "",
       ].join("\n"),
